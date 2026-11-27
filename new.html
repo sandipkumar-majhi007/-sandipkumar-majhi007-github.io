@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Website | What My Site Is About</title>
+<meta name="description" content="Write one or two sentences describing your website.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="google-site-verification" content="dXpn4PFH-t5aS4c-GYc-U0I3tlNXaFS1ORQ4djFNMEQ" />
+    <style>
+        :root {
+            --navy: #092b55;
+            --blue: #12477e;
+            --orange: #e87924;
+            --text: #26364c;
+            --muted: #718096;
+            --bg: #f5f7fa;
+            --white: #fff;
+            --line: #e5eaf0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        button, input {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto
+        }
+
+        .muted { color: var(--muted) }
+        .small { font-size: 12px }
+        .orange { color: var(--orange) }
+
+        .btn {
+            border: 0;
+            background: var(--orange);
+            color: white;
+            padding: 11px 19px;
+            border-radius: 3px;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: bold
+        }
+
+        .btn:hover { background: #c96116 }
+
+        .btn-outline {
+            border: 1px solid var(--navy);
+            color: var(--navy);
+            padding: 10px 17px;
+            display: inline-block;
+            font-size: 13px
+        }
+
+        .section { padding: 65px 0 }
+
+        .section-head { margin-bottom: 28px }
+
+        .section-head small {
+            color: var(--orange);
+            font-weight: bold;
+            letter-spacing: 2px
+        }
+
+        .section-head h2 {
+            font-size: 29px;
+            color: var(--navy);
+            margin: 5px 0
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .center { text-align: center }
+
+        /* UTILITY BAR */
+
+        .utility {
+            background: #061c37;
+            color: #dbe6f4;
+            font-size: 12px
+        }
+
+        .utility-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 7px 0
+        }
+
+        .utility-links {
+            display: flex;
+            gap: 19px;
+            flex-wrap: wrap
+        }
+
+        .utility a:hover { color: #ffb66d }
+
+        /* UNIVERSITY HEADER */
+
+        .university {
+            background: white;
+            padding: 15px 0
+        }
+
+        .university-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .identity {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .emblem {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: bold
+        }
+
+        .identity h1 {
+            font-size: 20px;
+            line-height: 1.3;
+            color: var(--navy)
+        }
+
+        .identity p {
+            font-size: 11px;
+            color: #68778c;
+            letter-spacing: 1px
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .header-actions button {
+            background: white;
+            border: 1px solid var(--line);
+            padding: 9px 12px;
+            color: var(--navy)
+        }
+
+        .header-actions button:hover { background: #edf3f9 }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: var(--navy);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 50
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 49px
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: stretch
+        }
+
+        .nav-links>li { position: relative }
+
+        .nav-links>li>a {
+            display: block;
+            padding: 14px 13px;
+            font-size: 12px;
+            font-weight: bold
+        }
+
+        .nav-links>li:hover>a,
+        .nav-links>li.active>a { background: var(--blue) }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 215px;
+            background: white;
+            color: var(--text);
+            box-shadow: 0 10px 25px #0002;
+            border-top: 3px solid var(--orange);
+            z-index: 60
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 11px 15px;
+            font-size: 13px;
+            border-bottom: 1px solid #edf0f4
+        }
+
+        .dropdown a:hover {
+            background: #f0f5fb;
+            color: var(--orange)
+        }
+
+        .nav-links li:hover>.dropdown,
+        .nav-links li.open>.dropdown { display: block }
+
+        .nav-right {
+            display: flex;
+            gap: 7px
+        }
+
+        .nav-right button {
+            background: transparent;
+            color: white;
+            border: 1px solid #ffffff55;
+            padding: 8px 11px;
+            font-size: 12px
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: transparent;
+            border: 0;
+            color: white;
+            font-size: 23px;
+            padding: 8px
+        }
+
+        /* SEARCH */
+
+        .search-panel {
+            display: none;
+            background: white;
+            padding: 17px 0;
+            box-shadow: 0 5px 12px #0001
+        }
+
+        .search-panel.show { display: block }
+
+        .search-inner {
+            display: flex;
+            gap: 10px
+        }
+
+        .search-inner input {
+            flex: 1;
+            padding: 11px;
+            border: 1px solid var(--line);
+            outline-color: var(--blue)
+        }
+
+        .search-results {
+            font-size: 13px;
+            padding-top: 10px;
+            color: var(--muted)
+        }
+
+        /* HERO SLIDER */
+
+        .hero {
+            height: 470px;
+            position: relative;
+            overflow: hidden;
+            background: #071d3b;
+            color: white
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-position: center;
+            background-size: cover;
+            opacity: 0;
+            transition: opacity 1s
+        }
+
+        .hero-slide.active { opacity: 1 }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #061b37ef, #061b3770 65%, #061b3730)
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding-top: 110px;
+            max-width: 720px
+        }
+
+        .hero-content .tag {
+            color: #ffc07e;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold
+        }
+
+        .hero-content h2 {
+            font-size: clamp(32px, 5vw, 55px);
+            line-height: 1.15;
+            margin: 15px 0
+        }
+
+        .hero-content p {
+            max-width: 580px;
+            color: #e0e8f4;
+            font-size: 15px
+        }
+
+        .hero-buttons {
+            margin-top: 23px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .hero-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 28px
+        }
+
+        .hero-dots button {
+            height: 4px;
+            width: 24px;
+            border: 0;
+            background: #ffffff70
+        }
+
+        .hero-dots button.active {
+            width: 42px;
+            background: var(--orange)
+        }
+
+        .hero-arrow {
+            position: absolute;
+            right: 5%;
+            bottom: 25px;
+            z-index: 4;
+            display: flex;
+            gap: 7px
+        }
+
+        .hero-arrow button {
+            border: 1px solid #ffffff99;
+            background: #ffffff25;
+            color: white;
+            width: 39px;
+            height: 39px;
+            border-radius: 50%
+        }
+
+        /* PLACEMENT SLIDER - NEW */
+
+        .placement {
+            background: white;
+            padding: 48px 0;
+            overflow: hidden
+        }
+
+        .placement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px
+        }
+
+        .placement-header h2 {
+            color: var(--navy);
+            font-size: 27px
+        }
+
+        .placement-header p {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .placement-controls {
+            display: flex;
+            gap: 7px
+        }
+
+        .placement-controls button {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--line);
+            background: white;
+            color: var(--navy);
+            border-radius: 3px
+        }
+
+        .placement-controls button:hover {
+            background: var(--navy);
+            color: white
+        }
+
+        .placement-window {
+            overflow: hidden
+        }
+
+        .placement-track {
+            display: flex;
+            gap: 18px;
+            transition: transform .6s ease
+        }
+
+        .placement-card {
+            flex: 0 0 calc(25% - 14px);
+            min-width: 0;
+            background: #f5f7fa;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            padding: 24px 15px;
+            text-align: center;
+            transition: .3s
+        }
+
+        .placement-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--orange)
+        }
+
+        .company-logo {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: white;
+            margin: 0 auto 13px;
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--navy);
+            border: 1px solid var(--line)
+        }
+
+        .placement-card h3 {
+            color: var(--navy);
+            font-size: 16px
+        }
+
+        .placement-card p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px
+        }
+
+        .placement-card strong {
+            display: block;
+            margin-top: 12px;
+            color: var(--orange);
+            font-size: 13px
+        }
+
+        .placement-note {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        /* QUICK PORTALS */
+
+        .portal-strip {
+            background: white;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .portals {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px
+        }
+
+        .portal {
+            padding: 15px 8px;
+            text-align: center;
+            background: #f3f6fa;
+            border-radius: 4px;
+            transition: .2s
+        }
+
+        .portal:hover {
+            background: var(--navy);
+            color: white;
+            transform: translateY(-3px)
+        }
+
+        .portal .symbol {
+            font-size: 23px;
+            display: block
+        }
+
+        .portal strong {
+            font-size: 12px;
+            display: block;
+            margin-top: 5px
+        }
+
+        /* RECOGNITION */
+
+        .recognition {
+            background: white;
+            padding: 19px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .recognition-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            text-align: center
+        }
+
+        .recognition strong {
+            font-size: 19px;
+            color: var(--navy);
+            display: block
+        }
+
+        .recognition span {
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            background: var(--navy);
+            color: white;
+            padding: 30px 0
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 31px;
+            color: #ffc07e
+        }
+
+        .stat span {
+            font-size: 12px;
+            color: #d5e0ee
+        }
+
+        /* NOTICE CENTRE */
+
+        .notice-layout {
+            display: grid;
+            grid-template-columns: 1.5fr .7fr;
+            gap: 22px
+        }
+
+        .notice-main,
+        .notice-side {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            padding: 22px
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--line);
+            margin: 15px 0
+        }
+
+        .tab {
+            padding: 10px 13px;
+            background: #f0f3f7;
+            border: 0;
+            font-size: 12px;
+            color: var(--text)
+        }
+
+        .tab.active {
+            background: var(--navy);
+            color: white
+        }
+
+        .notice-item {
+            display: flex;
+            gap: 13px;
+            padding: 13px 0;
+            border-bottom: 1px solid #edf0f4
+        }
+
+        .notice-date {
+            min-width: 57px;
+            height: 59px;
+            background: #edf3f9;
+            color: var(--navy);
+            text-align: center;
+            padding: 5px;
+            border-radius: 3px;
+            font-size: 11px
+        }
+
+        .notice-date strong {
+            display: block;
+            font-size: 21px
+        }
+
+        .notice-info { flex: 1 }
+
+        .notice-info h4 {
+            font-size: 13px;
+            line-height: 1.5
+        }
+
+        .notice-info p {
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .notice-info a {
+            color: #d36c1c;
+            font-size: 11px;
+            font-weight: bold
+        }
+
+        .new {
+            background: #ffe9d9;
+            color: #bf5312;
+            padding: 2px 5px;
+            font-size: 9px;
+            margin-left: 5px
+        }
+
+        .notice-side {
+            background: var(--navy);
+            color: white
+        }
+
+        .notice-side a {
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid #ffffff30;
+            font-size: 13px;
+            color: #e2ebf6
+        }
+
+        .notice-side a:hover { color: #ffc07e }
+
+        .view-all { margin-top: 15px }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: center
+        }
+
+        .about-image {
+            height: 350px;
+            object-fit: cover;
+            width: 100%;
+            border-radius: 5px
+        }
+
+        .about-content h2 {
+            font-size: 30px;
+            color: var(--navy);
+            line-height: 1.3;
+            margin: 9px 0 15px
+        }
+
+        .about-content p {
+            font-size: 14px;
+            color: #68778b;
+            margin-bottom: 12px
+        }
+
+        .about-points {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px
+        }
+
+        .point {
+            background: white;
+            padding: 13px;
+            border-left: 3px solid var(--orange);
+            font-size: 13px
+        }
+
+        /* FACULTY */
+
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .faculty-card {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--line);
+            border-radius: 5px
+        }
+
+        .faculty-avatar {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            margin: auto;
+            background: #e9eff7;
+            color: var(--navy);
+            display: grid;
+            place-items: center;
+            font-size: 25px
+        }
+
+        .faculty-card h3 {
+            font-size: 15px;
+            color: var(--navy);
+            margin-top: 10px
+        }
+
+        .faculty-card p {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .faculty-card small { color: var(--orange) }
+
+        /* RESOURCES */
+
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px
+        }
+
+        .resource {
+            background: white;
+            border: 1px solid var(--line);
+            padding: 16px;
+            border-radius: 4px;
+            font-size: 13px
+        }
+
+        .resource:hover {
+            border-color: var(--orange);
+            color: var(--orange)
+        }
+
+        /* LOGIN MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #06172dc9;
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 15px
+        }
+
+        .modal.show { display: flex }
+
+        .login-box {
+            background: white;
+            width: 100%;
+            max-width: 410px;
+            padding: 30px;
+            border-radius: 7px;
+            position: relative
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 16px;
+            top: 12px;
+            border: 0;
+            background: none;
+            font-size: 25px;
+            color: #526174
+        }
+
+        .login-box h2 {
+            color: var(--navy);
+            margin-bottom: 4px
+        }
+
+        .login-box p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 20px
+        }
+
+        .login-box label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 12px 0 5px
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid var(--line);
+            outline-color: var(--blue)
+        }
+
+        .login-box .btn {
+            width: 100%;
+            margin-top: 17px
+        }
+
+        #loginMessage {
+            font-size: 12px;
+            margin-top: 12px
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #071d39;
+            color: #cbd7e6;
+            padding: 48px 0 0
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr 1fr;
+            gap: 30px;
+            padding-bottom: 35px
+        }
+
+        .footer-col h3 {
+            font-size: 15px;
+            color: white;
+            margin-bottom: 15px
+        }
+
+        .footer-col p {
+            font-size: 12px;
+            color: #b6c5d7
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 12px;
+            padding: 5px 0;
+            color: #cbd7e6
+        }
+
+        .footer-col a:hover { color: #ffc07e }
+
+        .footer-bottom {
+            border-top: 1px solid #ffffff25;
+            padding: 18px 0;
+            font-size: 11px
+        }
+
+        .footer-bottom .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        /* BACK TO TOP */
+
+        #topButton {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: var(--orange);
+            color: white;
+            border: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 4px;
+            display: none;
+            z-index: 30;
+            font-size: 19px
+        }
+
+        #topButton.show { display: block }
+
+        /* DARK THEME */
+
+        body.dark {
+            --bg: #101c2d;
+            --text: #e4eaf2;
+            --muted: #a6b5c7;
+            --line: #304157
+        }
+
+        body.dark .university,
+        body.dark .portal-strip,
+        body.dark .recognition,
+        body.dark .notice-main,
+        body.dark .placement,
+        body.dark .about-content,
+        body.dark .faculty-card,
+        body.dark .resource,
+        body.dark .login-box,
+        body.dark .search-panel {
+            background: #1a2b41;
+            color: #e4eaf2
+        }
+
+        body.dark .section-head h2,
+        body.dark .about-content h2,
+        body.dark .identity h1,
+        body.dark .faculty-card h3,
+        body.dark .placement-header h2 {
+            color: #e6edf7
+        }
+
+        body.dark .portal,
+        body.dark .placement-card,
+        body.dark .company-logo {
+            background: #243950;
+            color: white
+        }
+
+        body.dark .header-actions button,
+        body.dark .tab,
+        body.dark .placement-controls button {
+            background: #243950;
+            color: white
+        }
+
+        body.dark .point { background: #1a2b41 }
+
+        body.dark .dropdown {
+            background: #1a2b41;
+            color: white
+        }
+
+        body.dark .dropdown a { border-color: #304157 }
+
+        body.dark .dropdown a:hover { background: #243950 }
+
+        body.dark .notice-info h4 { color: #e4eaf2 }
+
+        body.dark .search-inner input {
+            background: #243950;
+            color: white
+        }
+
+        body.dark .btn-outline {
+            color: #e4eaf2;
+            border-color: #e4eaf2
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1000px) {
+            .nav-links>li>a {
+                padding: 14px 8px;
+                font-size: 10px
+            }
+
+            .footer-grid { grid-template-columns: repeat(2, 1fr) }
+
+            .placement-card { flex-basis: calc(33.333% - 12px) }
+        }
+
+        @media(max-width:760px) {
+            .utility-inner {
+                justify-content: center;
+                flex-wrap: wrap
+            }
+
+            .university-inner { flex-wrap: wrap }
+
+            .identity h1 { font-size: 15px }
+
+            .emblem {
+                width: 50px;
+                height: 50px
+            }
+
+            .mobile-toggle { display: block }
+
+            .nav-inner { flex-wrap: wrap }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                order: 3
+            }
+
+            .nav-links.show { display: flex }
+
+            .nav-links>li>a {
+                font-size: 13px;
+                padding: 12px
+            }
+
+            .dropdown {
+                position: static;
+                box-shadow: none;
+                border-top: 0;
+                padding-left: 15px
+            }
+
+            .nav-links li:hover>.dropdown { display: none }
+
+            .nav-links li.open>.dropdown { display: block }
+
+            .nav-right { margin-left: auto }
+
+            .hero { height: 430px }
+
+            .hero-content { padding-top: 90px }
+
+            .portals { grid-template-columns: repeat(3, 1fr) }
+
+            .recognition-grid { grid-template-columns: repeat(3, 1fr) }
+
+            .stats-grid { grid-template-columns: repeat(2, 1fr) }
+
+            .notice-layout,
+            .about-grid { grid-template-columns: 1fr }
+
+            .faculty-grid { grid-template-columns: repeat(2, 1fr) }
+
+            .link-grid { grid-template-columns: repeat(2, 1fr) }
+
+            .about-image { height: 260px }
+
+            .placement-card { flex-basis: calc(50% - 9px) }
+        }
+
+        @media(max-width:500px) {
+            .container { width: 92% }
+
+            .identity h1 { font-size: 13px }
+
+            .identity p { font-size: 9px }
+
+            .header-actions button {
+                font-size: 10px;
+                padding: 7px
+            }
+
+            .hero-content { padding-top: 75px }
+
+            .hero-content p { font-size: 13px }
+
+            .hero-content h2 { font-size: 34px }
+
+            .portals { grid-template-columns: repeat(2, 1fr) }
+
+            .recognition-grid { grid-template-columns: repeat(2, 1fr) }
+
+            .faculty-grid { grid-template-columns: 1fr }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px
+            }
+
+            .about-points { grid-template-columns: 1fr }
+
+            .placement-card { flex-basis: 100% }
+
+            .placement-header {
+                align-items: flex-start;
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- UTILITY BAR -->
+
+    <div class="utility">
+        <div class="container utility-inner">
+            <div class="utility-links">
+                <a href="https://alumni.cet.edu.in/">Alumni</a>
+                <a href="https://results.cet.edu.in/">Results</a>
+                <a href="https://outr-erp.cet.edu.in/" target="_blank">ERP Login</a>
+                <a href="https://fees.cet.edu.in/">Fee Payment</a>
+            </div>
+
+            <div class="utility-links">
+                <a href="https://www.outr.ac.in/">OUTR Official Website ↗</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIVERSITY HEADER -->
+
+    <header class="university">
+        <div class="container university-inner">
+
+            <div class="identity">
+                <div class="emblem">
+                    <img src="logo_outr.png" alt="OUTR Logo">
+                </div>
+
+                <div>
+                    <h1>ODISHA UNIVERSITY OF TECHNOLOGY AND RESEARCH</h1>
+                    <p>FORMERLY COLLEGE OF ENGINEERING AND TECHNOLOGY</p>
+                    <p>BHUBANESWAR - 751029, ODISHA, INDIA</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button onclick="changeFont(1)">A+</button>
+                <button onclick="changeFont(-1)">A-</button>
+                <button onclick="toggleTheme()">◐</button>
+                <button onclick="toggleSearch()">⌕</button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <div class="container nav-inner">
+
+            <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#home">HOME</a></li>
+
+                <li>
+                    <a href="#about" onclick="toggleDropdown(event)">ABOUT ▾</a>
+                    <div class="dropdown">
+                        <a href="#about">About Department</a>
+                        <a href="#faculty">Department Faculty</a>
+                        <a href="#contact">Contact Information</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="#resources" onclick="toggleDropdown(event)">ACADEMICS ▾</a>
+                    <div class="dropdown">
+                        <a href="#resources">Course Resources</a>
+                        <a href="#resources">Syllabus & Regulations</a>
+                        <a href="#resources">Academic Materials</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="#faculty" onclick="toggleDropdown(event)">FACULTY ▾</a>
+                    <div class="dropdown">
+                        <a href="#faculty">Faculty Directory</a>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="#notices" onclick="toggleDropdown(event)">STUDENT ▾</a>
+                    <div class="dropdown">
+                        <a href="#notices">Department Notices</a>
+                        <a href="#resources">Study Resources</a>
+                        <a href="https://results.cet.edu.in/">Results</a>
+                    </div>
+                </li>
+
+                <li><a href="#placements">PLACEMENTS</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+
+            </ul>
+
+            <div class="nav-right">
+                <button onclick="openLogin()">STUDENT LOGIN ↗</button>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- SEARCH -->
+
+    <div class="search-panel" id="searchPanel">
+        <div class="container">
+            <div class="search-inner">
+                <input type="search" id="searchInput"
+                    placeholder="Search department information...">
+                <button class="btn" onclick="searchWebsite()">SEARCH</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- HERO SLIDER -->
+
+    <header class="hero" id="home">
+
+        <div class="hero-slide active" style="background-image:url('college1.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('college2.webp')"></div>
+        <div class="hero-slide" style="background-image:url('college3.png')"></div>
+
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+
+            <div class="tag">SCHOOL OF COMPUTER SCIENCES</div>
+
+            <h2 id="heroTitle">DEPARTMENT OF<br>MASTER OF COMPUTER APPLICATIONS</h2>
+
+            <p id="heroDescription">
+                Welcome to the MCA Department of Odisha University of Technology
+                and Research, Bhubaneswar. Explore academic excellence,
+                innovation and technological learning.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#about" class="btn">EXPLORE DEPARTMENT</a>
+                <a href="#resources" class="btn"
+                    style="background:white;color:#092b55">ACADEMICS</a>
+            </div>
+
+            <div class="hero-dots" id="heroDots">
+                <button class="active"></button>
+                <button></button>
+                <button></button>
+            </div>
+
+        </div>
+
+        <div class="hero-arrow">
+            <button onclick="moveSlide(-1)">❮</button>
+            <button onclick="moveSlide(1)">❯</button>
+        </div>
+
+    </header>
+
+    <!-- PLACEMENT HIGHLIGHTS - NEW SECTION -->
+
+    <section class="placement" id="placements">
+
+        <div class="container">
+
+            <div class="placement-header">
+                <div>
+                    <small class="orange">CAREER & OPPORTUNITIES</small>
+                    <h2>Placement Highlights</h2>
+                    <p>Career opportunities and industry connections.</p>
+                </div>
+
+                <div class="placement-controls">
+                    <button onclick="movePlacement(-1)">❮</button>
+                    <button onclick="movePlacement(1)">❯</button>
+                </div>
+            </div>
+
+            <div class="placement-window">
+                <div class="placement-track" id="placementTrack">
+
+                    <div class="placement-card">
+                        <div class="company-logo">T</div>
+                        <h3>TCS</h3>
+                        <p>Information Technology</p>
+                        <strong>Recruitment Opportunity</strong>
+                    </div>
+
+                    <div class="placement-card">
+                        <div class="company-logo">I</div>
+                        <h3>Infosys</h3>
+                        <p>Software & IT Services</p>
+                        <strong>Recruitment Opportunity</strong>
+                    </div>
+
+                    <div class="placement-card">
+                        <div class="company-logo">W</div>
+                        <h3>Wipro</h3>
+                        <p>Technology Services</p>
+                        <strong>Recruitment Opportunity</strong>
+                    </div>
+
+                    <div class="placement-card">
+                        <div class="company-logo">A</div>
+                        <h3>Accenture</h3>
+                        <p>Consulting & Technology</p>
+                        <strong>Recruitment Opportunity</strong>
+                    </div>
+
+                    <div class="placement-card">
+                        <div class="company-logo">C</div>
+                        <h3>Cognizant</h3>
+                        <p>Digital Technology</p>
+                        <strong>Recruitment Opportunity</strong>
+                    </div>
+
+                    <div class="placement-card">
+                        <div class="company-logo">D</div>
+                        <h3>Deloitte</h3>
+                        <p>Technology & Consulting</p>
+                        <strong>Recruitment Opportunity</strong>
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="placement-note">
+                Illustrative company showcase only. This does not represent verified MCA placement records or recruitment confirmation.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- QUICK PORTALS -->
+
+    <div class="portal-strip">
+        <div class="container portals">
+
+            <a class="portal" href="https://outr-erp.cet.edu.in/" target="_blank">
+                <span class="symbol">🔐</span>
+                <strong>ERP LOGIN</strong>
+            </a>
+
+            <a class="portal" href="https://results.cet.edu.in/" target="_blank">
+                <span class="symbol">📊</span>
+                <strong>RESULTS</strong>
+            </a>
+
+            <a class="portal" href="https://fees.cet.edu.in/" target="_blank">
+                <span class="symbol">💳</span>
+                <strong>FEE PAYMENT</strong>
+            </a>
+
+            <a class="portal" href="#notices">
+                <span class="symbol">📢</span>
+                <strong>NOTICE BOARD</strong>
+            </a>
+
+            <a class="portal" href="#resources">
+                <span class="symbol">📚</span>
+                <strong>SYLLABUS</strong>
+            </a>
+
+            <a class="portal" href="#placements">
+                <span class="symbol">💼</span>
+                <strong>PLACEMENTS</strong>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- RECOGNITION -->
+
+    <div class="recognition">
+        <div class="container recognition-grid">
+            <div><strong>OUTR</strong><span>State Technical University</span></div>
+            <div><strong>1981</strong><span>Institution Established</span></div>
+            <div><strong>NAAC</strong><span>Accreditation Information</span></div>
+            <div><strong>AICTE</strong><span>Recognised Institution</span></div>
+            <div><strong>UGC</strong><span>Recognised University</span></div>
+        </div>
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+        <div class="container stats-grid">
+            <div class="stat"><strong data-count="2">0</strong><span>Year MCA Programme</span></div>
+            <div class="stat"><strong data-count="4">0</strong><span>Academic Semesters</span></div>
+            <div class="stat"><strong data-count="6">0</strong><span>Learning Areas</span></div>
+            <div class="stat"><strong data-count="100">0</strong><span>Learning Opportunities</span></div>
+        </div>
+    </div>
+
+    <!-- NOTICE CENTRE -->
+
+    <section class="section" id="notices">
+        <div class="container">
+
+            <div class="section-head">
+                <small>INFORMATION HUB</small>
+                <h2>Notices, Examination & Updates</h2>
+                <p>Important information for MCA students.</p>
+            </div>
+
+            <div class="notice-layout">
+
+                <div class="notice-main">
+
+                    <h3>Notice Board</h3>
+
+                    <div class="tabs" id="noticeTabs">
+                        <button class="tab active" data-category="All">All</button>
+                        <button class="tab" data-category="Notice">Notices</button>
+                        <button class="tab" data-category="Exam">Exam/Results</button>
+                        <button class="tab" data-category="Academic">Academic</button>
+                        <button class="tab" data-category="Events">Events</button>
+                        <button class="tab" data-category="Placement">Placement</button>
+                    </div>
+
+                    <div id="noticeList"></div>
+
+                    <button class="btn view-all" onclick="showAllNotices()">VIEW ALL NOTICES</button>
+
+                </div>
+
+                <aside class="notice-side">
+                    <h3>Important Resources</h3>
+
+                    <a href="https://www.outr.ac.in/">OUTR Official Website ↗</a>
+                    <a href="https://outr-erp.cet.edu.in/">OUTR ERP Portal ↗</a>
+                    <a href="https://results.cet.edu.in/">Examination Results ↗</a>
+                    <a href="https://fees.cet.edu.in/">Online Fee Payment ↗</a>
+                    <a href="#resources">MCA Study Resources ↗</a>
+                    <a href="#contact">Department Contact ↗</a>
+                </aside>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT DEPARTMENT -->
+
+    <section class="section" id="about" style="background:white">
+        <div class="container about-grid">
+
+            <img class="about-image"
+                src="college1.jpg"
+                alt="University campus">
+
+            <div class="about-content">
+
+                <small class="orange">ABOUT OUR DEPARTMENT</small>
+
+                <h2>Welcome to the Department of MCA</h2>
+
+                <p>
+                    The Department of Master of Computer Applications operates
+                    under the School of Computer Sciences at Odisha University
+                    of Technology and Research, Bhubaneswar.
+                </p>
+
+                <p>
+                    The programme focuses on computer applications, software
+                    development, programming, database systems and emerging
+                    areas of information technology.
+                </p>
+
+                <p>
+                    Students are encouraged to develop technical knowledge,
+                    analytical thinking, creativity and practical problem-solving
+                    abilities through academic and project-based learning.
+                </p>
+
+                <div class="about-points">
+                    <div class="point">✔ Technical Learning</div>
+                    <div class="point">✔ Practical Projects</div>
+                    <div class="point">✔ Research & Innovation</div>
+                    <div class="point">✔ Professional Development</div>
+                </div>
+
+                <a class="btn" href="https://www.outr.ac.in/" target="_blank">
+                    UNIVERSITY WEBSITE ↗
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FACULTY DIRECTORY -->
+
+    <section class="section" id="faculty">
+        <div class="container">
+
+            <div class="section-head center">
+                <small>OUR ACADEMIC COMMUNITY</small>
+                <h2>Faculty & Department Directory</h2>
+                <p>Academic guidance and teaching resources.</p>
+            </div>
+
+            <div class="faculty-grid">
+
+                <div class="faculty-card">
+                    <div class="faculty-avatar">HOD</div>
+                    <h3>Head of Department</h3>
+                    <p>Department Administration</p>
+                    <small>Official profile to be added</small>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-avatar">👨‍🏫</div>
+                    <h3>Faculty Member</h3>
+                    <p>Teaching & Research</p>
+                    <small>Official profile to be added</small>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-avatar">👩‍🏫</div>
+                    <h3>Faculty Member</h3>
+                    <p>Teaching & Research</p>
+                    <small>Official profile to be added</small>
+                </div>
+
+            </div>
+
+            <p class="small muted center" style="margin-top:15px">
+                Demonstration directory. Replace placeholders with verified faculty information.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- ACADEMIC RESOURCES -->
+
+    <section class="section" id="resources">
+        <div class="container">
+
+            <div class="section-head">
+                <small>ACADEMIC RESOURCES</small>
+                <h2>Study Materials & Useful Links</h2>
+                <p>Organised resources for MCA students.</p>
+            </div>
+
+            <div class="link-grid">
+
+                <a class="resource" href="https://www.outr.ac.in/">HTML & Web Technologies ↗</a>
+                <a class="resource" href="https://www.outr.ac.in/">Programming Resources ↗</a>
+                <a class="resource" href="https://www.outr.ac.in/">Database Management ↗</a>
+                <a class="resource" href="https://www.outr.ac.in/">Data Structures ↗</a>
+                <a class="resource" href="https://www.outr.ac.in/">Previous Question Papers ↗</a>
+                <a class="resource" href="https://www.outr.ac.in/">Syllabus & Regulations ↗</a>
+                <a class="resource" href="https://www.outr.ac.in/">Academic Notices ↗</a>
+                <a class="resource" href="https://www.outr.ac.in/">University Website ↗</a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="section" id="contact" style="background:white">
+        <div class="container about-grid">
+
+            <div>
+
+                <small class="orange">CONTACT INFORMATION</small>
+
+                <h2 style="color:var(--navy);font-size:29px;margin:10px 0">
+                    Department of MCA
+                </h2>
+
+                <p class="muted">
+                    School of Computer Sciences<br>
+                    Odisha University of Technology and Research<br>
+                    Techno Campus, Ghatikia<br>
+                    Bhubaneswar – 751029, Odisha, India
+                </p>
+
+                <p style="margin-top:15px">
+                    <b>University:</b>
+                    <a href="https://www.outr.ac.in/" target="_blank" class="orange">
+                        www.outr.ac.in
+                    </a>
+                </p>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Odisha+University+of+Technology+and+Research+Bhubaneswar"
+                    target="_blank" class="btn">
+                    VIEW CAMPUS LOCATION ↗
+                </a>
+
+            </div>
+
+            <div>
+                <img class="about-image"
+                    src="college2.webp"
+                    alt="Academic environment">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-grid">
+
+            <div class="footer-col">
+                <h3>DEPARTMENT OF MCA</h3>
+
+                <p>
+                    School of Computer Sciences<br>
+                    Odisha University of Technology and Research, Bhubaneswar.
+                </p>
+
+                <p style="margin-top:15px">
+                    A student-developed academic information portal for the MCA department.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>ACADEMICS</h3>
+                <a href="#about">About Department</a>
+                <a href="#faculty">Faculty Directory</a>
+                <a href="#resources">Study Resources</a>
+                <a href="#placements">Placements</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>STUDENT CORNER</h3>
+                <a href="#notices">Notice Board</a>
+                <a href="#placements">Placement Information</a>
+                <a href="https://results.cet.edu.in/">Results</a>
+                <a href="https://outr-erp.cet.edu.in/">ERP Login</a>
+                <a href="https://fees.cet.edu.in/">Fee Payment</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>IMPORTANT LINKS</h3>
+                <a href="https://www.outr.ac.in/">OUTR Official Website</a>
+                <a href="https://www.outr.ac.in/">University Information</a>
+                <a href="https://www.outr.ac.in/">Academic Calendar</a>
+                <a href="https://www.outr.ac.in/">Admission Information</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <span>© <span id="year"></span> Department of MCA | OUTR Bhubaneswar</span>
+                <span>Designed using HTML, CSS & JavaScript</span>
+                <span>Academic Student Project</span>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- LOGIN MODAL -->
+
+    <div class="modal" id="loginModal">
+
+        <div class="login-box">
+
+            <button class="close-modal" onclick="closeLogin()">×</button>
+
+            <div class="emblem" style="margin-bottom:15px">MCA</div>
+
+            <h2>Student Login</h2>
+            <p>Department of MCA · OUTR Bhubaneswar</p>
+
+            <form id="loginForm">
+
+                <label for="studentId">Student ID / Email</label>
+                <input type="text" id="studentId"
+                    placeholder="Enter student ID or email" required>
+
+                <label for="studentPassword">Password</label>
+                <input type="password" id="studentPassword"
+                    placeholder="Enter password" required>
+
+                <button class="btn" type="submit">LOGIN</button>
+
+            </form>
+
+            <div id="loginMessage"></div>
+
+            <p style="margin-top:18px">
+                Demonstration only. No real student accounts or university authentication are connected.
+            </p>
+
+        </div>
+
+    </div>
+
+    <button id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        ↑
+    </button>
+
+    <script>
+
+        /* HERO IMAGE SLIDER */
+
+        const slides = document.querySelectorAll(".hero-slide");
+        const dots = document.querySelectorAll("#heroDots button");
+
+        const slideData = [
+            [
+                "DEPARTMENT OF<br>MASTER OF COMPUTER APPLICATIONS",
+                "Welcome to the MCA Department of Odisha University of Technology and Research, Bhubaneswar."
+            ],
+            [
+                "SCHOOL OF<br>COMPUTER SCIENCE",
+                "Develop technical knowledge, professional skills and innovative thinking through computer applications."
+            ],
+            [
+                "RESEARCH AND<br>BUILDING SOFTWARE PRODUCTS",
+                "Explore programming, software development, research and emerging technologies."
+            ]
+        ];
+
+        let slideIndex = 0;
+
+        function showSlide(n) {
+
+            slideIndex = (n + slides.length) % slides.length;
+
+            slides.forEach((s, i) =>
+                s.classList.toggle("active", i === slideIndex)
+            );
+
+            dots.forEach((d, i) =>
+                d.classList.toggle("active", i === slideIndex)
+            );
+
+            document.getElementById("heroTitle").innerHTML =
+                slideData[slideIndex][0];
+
+            document.getElementById("heroDescription").textContent =
+                slideData[slideIndex][1];
+        }
+
+        function moveSlide(n) {
+            showSlide(slideIndex + n);
+        }
+
+        dots.forEach((dot, i) =>
+            dot.onclick = () => showSlide(i)
+        );
+
+        setInterval(() => moveSlide(1), 5000);
+
+
+        /* PLACEMENT AUTOMATIC SLIDER */
+
+        const placementTrack = document.getElementById("placementTrack");
+        const placementCards = document.querySelectorAll(".placement-card");
+
+        let placementIndex = 0;
+
+        function visiblePlacements() {
+
+            if (window.innerWidth <= 500) return 1;
+            if (window.innerWidth <= 760) return 2;
+            if (window.innerWidth <= 1000) return 3;
+
+            return 4;
+        }
+
+        function movePlacement(direction) {
+
+            const visible = visiblePlacements();
+            const maxIndex = placementCards.length - visible;
+
+            placementIndex += direction;
+
+            if (placementIndex > maxIndex) placementIndex = 0;
+            if (placementIndex < 0) placementIndex = maxIndex;
+
+            const cardWidth = placementCards[0].offsetWidth + 18;
+
+            placementTrack.style.transform =
+                `translateX(-${placementIndex * cardWidth}px)`;
+        }
+
+        setInterval(() => movePlacement(1), 3500);
+
+        window.addEventListener("resize", () => {
+            placementIndex = 0;
+            placementTrack.style.transform = "translateX(0)";
+        });
+
+
+        /* MOBILE NAVIGATION */
+
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("show");
+        }
+
+        function toggleDropdown(e) {
+
+            if (window.innerWidth <= 760) {
+
+                e.preventDefault();
+
+                e.currentTarget.parentElement.classList.toggle("open");
+            }
+        }
+
+        document.querySelectorAll(".nav-links a").forEach(a => {
+
+            a.addEventListener("click", () => {
+
+                if (window.innerWidth <= 760 &&
+                    !a.textContent.includes("▾")) {
+
+                    document.getElementById("navLinks").classList.remove("show");
+                }
+            });
+
+        });
+
+
+        /* SEARCH */
+
+        function toggleSearch() {
+
+            document.getElementById("searchPanel").classList.toggle("show");
+
+            document.getElementById("searchInput").focus();
+        }
+
+        function searchWebsite() {
+
+            const query = document.getElementById("searchInput")
+                .value.toLowerCase().trim();
+
+            const sections = [
+                ...document.querySelectorAll("section, header.hero")
+            ];
+
+            if (!query) {
+
+                document.getElementById("searchResults").textContent =
+                    "Please enter a search term.";
+
+                return;
+            }
+
+            const found = sections.find(s =>
+                s.innerText.toLowerCase().includes(query)
+            );
+
+            if (found) {
+
+                document.getElementById("searchResults").textContent =
+                    "Section found: " + (found.id || "Home");
+
+                found.scrollIntoView({ behavior: "smooth" });
+
+            } else {
+
+                document.getElementById("searchResults").textContent =
+                    "No matching section found.";
+            }
+        }
+
+        document.getElementById("searchInput")
+            .addEventListener("keydown", e => {
+
+                if (e.key === "Enter") searchWebsite();
+
+            });
+
+
+        /* DYNAMIC NOTICE DATA */
+
+        const noticeData = [
+
+            {
+                day: "26",
+                month: "NOV",
+                type: "Exam",
+                title: "Examination schedule and academic updates for MCA students.",
+                new: true
+            },
+
+            {
+                day: "24",
+                month: "NOV",
+                type: "Notice",
+                title: "Important department announcements for students.",
+                new: true
+            },
+
+            {
+                day: "22",
+                month: "NOV",
+                type: "Academic",
+                title: "Academic resources and course information.",
+                new: false
+            },
+
+            {
+                day: "20",
+                month: "NOV",
+                type: "Events",
+                title: "Technical activities and student participation.",
+                new: false
+            },
+
+            {
+                day: "18",
+                month: "NOV",
+                type: "Placement",
+                title: "Career development and placement preparation information.",
+                new: false
+            },
+
+            {
+                day: "15",
+                month: "NOV",
+                type: "Exam",
+                title: "Refer to the university portal for examination updates.",
+                new: false
+            }
+
+        ];
+
+        function renderNotices(category = "All") {
+
+            const list = document.getElementById("noticeList");
+
+            const filtered = category === "All"
+                ? noticeData
+                : noticeData.filter(n => n.type === category);
+
+            list.innerHTML = filtered.map(n => `
+
+                <div class="notice-item">
+
+                    <div class="notice-date">
+                        <strong>${n.day}</strong>${n.month}
+                    </div>
+
+                    <div class="notice-info">
+
+                        <h4>
+                            ${n.title}
+                            ${n.new ? '<span class="new">NEW</span>' : ""}
+                        </h4>
+
+                        <p>${n.type} · Demonstration content</p>
+
+                        <a href="https://www.outr.ac.in/" target="_blank">
+                            CHECK UNIVERSITY WEBSITE ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+            `).join("") || "<p>No notices available in this category.</p>";
+        }
+
+        document.querySelectorAll(".tab").forEach(tab => {
+
+            tab.addEventListener("click", () => {
+
+                document.querySelectorAll(".tab").forEach(t =>
+                    t.classList.remove("active")
+                );
+
+                tab.classList.add("active");
+
+                renderNotices(tab.dataset.category);
+            });
+
+        });
+
+        function showAllNotices() {
+            document.querySelector('[data-category="All"]').click();
+        }
+
+
+        /* STATISTICS COUNTERS */
+
+        const counters = document.querySelectorAll("[data-count]");
+
+        let counterStarted = false;
+
+        const observer = new IntersectionObserver(entries => {
+
+            if (entries[0].isIntersecting && !counterStarted) {
+
+                counterStarted = true;
+
+                counters.forEach(counter => {
+
+                    const target = Number(counter.dataset.count);
+
+                    let number = 0;
+
+                    const step = Math.max(1, Math.ceil(target / 35));
+
+                    const interval = setInterval(() => {
+
+                        number = Math.min(number + step, target);
+
+                        counter.textContent =
+                            number + (target === 100 ? "+" : "");
+
+                        if (number >= target) clearInterval(interval);
+
+                    }, 35);
+
+                });
+            }
+
+        }, { threshold: .4 });
+
+        observer.observe(document.querySelector(".stats"));
+
+
+        /* LOGIN MODAL */
+
+        function openLogin() {
+            document.getElementById("loginModal").classList.add("show");
+        }
+
+        function closeLogin() {
+            document.getElementById("loginModal").classList.remove("show");
+        }
+
+        document.getElementById("loginModal").addEventListener("click", e => {
+
+            if (e.target.id === "loginModal") closeLogin();
+
+        });
+
+        document.getElementById("loginForm").addEventListener("submit", e => {
+
+            e.preventDefault();
+
+            document.getElementById("loginMessage").style.color = "#c65c16";
+
+            document.getElementById("loginMessage").textContent =
+                "Demo login only. Connect a secure backend to enable real authentication.";
+
+        });
+
+
+        /* DARK MODE */
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+        }
+
+
+        /* FONT SIZE */
+
+        let fontSize = 15;
+
+        function changeFont(amount) {
+
+            fontSize = Math.max(13, Math.min(19, fontSize + amount));
+
+            document.body.style.fontSize = fontSize + "px";
+        }
+
+
+        /* BACK TO TOP */
+
+        window.addEventListener("scroll", () => {
+
+            document.getElementById("topButton")
+                .classList.toggle("show", window.scrollY > 350);
+
+        });
+
+
+        /* CURRENT YEAR */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        /* INITIALISE */
+
+        renderNotices();
+
+    </script>
+
+</body>
+</html>
